@@ -257,7 +257,7 @@
       s.vy += s.g * dt;
       s.x += s.vx * dt; s.y += s.vy * dt;
       s.t += dt;
-      if (Math.random() < 0.85) spark(s.x + rnd(-1, 1), s.y, rnd(-8, 8), rnd(10, 40), s.c, 0.42, 1.1);
+      if (Math.random() < 0.40) spark(s.x + rnd(-1.2, 1.2), s.y, rnd(-6, 6), rnd(6, 22), s.c, 0.26, 1.0);
       if (s.vy > -18 || s.y < H * 0.08) {
         var kind = Math.random() < 0.22 ? 'willow' : (Math.random() < 0.2 ? 'ring' : 'ball');
         burst(s.x, s.y, { kind: kind, n: kind === 'ball' ? 130 : 110, spd: rnd(150, 235), color: s.c, r: rnd(70, 105) });
@@ -338,6 +338,11 @@
       var p = parts[p2];
       var a = p.kind === 2 ? 0.95 : clamp(p.l / p.m, 0, 1);
       if (p.kind === 2) a = 0.72 + 0.28 * Math.sin(t * 2.4 + p.ph);
+      if (p.kind === 2) {
+        ctx.globalAlpha = 0.10;
+        ctx.fillStyle = p.c;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 4.6, 0, 6.2832); ctx.fill();
+      }
       ctx.globalAlpha = a;
       ctx.fillStyle = p.c;
       var sz = p.s;
@@ -365,10 +370,10 @@
     // shockwave rings
     for (var k2 = 0; k2 < rings.length; k2++) {
       var rg = rings[k2];
-      ctx.globalAlpha = Math.max(0, rg.l / rg.m) * 0.30;
+      ctx.globalAlpha = Math.max(0, rg.l / rg.m) * 0.14;
       ctx.strokeStyle = rg.c; ctx.lineWidth = 1.4;
       ctx.beginPath(); ctx.arc(rg.x, rg.y, rg.r, 0, 6.2832); ctx.stroke();
-      ctx.globalAlpha = Math.max(0, rg.l / rg.m) * 0.12;
+      ctx.globalAlpha = Math.max(0, rg.l / rg.m) * 0.06;
       ctx.beginPath(); ctx.arc(rg.x, HZ + (HZ - rg.y) * 0.9, rg.r, 0, 6.2832); ctx.stroke();
     }
     ctx.globalAlpha = 1;
