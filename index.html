@@ -189,7 +189,7 @@
       { at: 4.45, fn: function () { launch(W * 0.26, H * 0.30, '#ffd7a4'); } },
       { at: 4.75, fn: function () { launch(W * 0.74, H * 0.26, '#ffb0c8'); } },
       { at: 5.05, fn: function () { launch(W * 0.50, H * 0.20, '#a8d8ff'); } },
-      { at: 5.1, fn: function () { document.getElementById('name').classList.add('on'); document.getElementById('tap').classList.add('on'); hintOn = true; } },
+      { at: 5.1, fn: function () { var el = document.getElementById('tap'); if (el) el.classList.add('on'); hintOn = true; } },
       { at: 5.9, fn: function () { launch(W * 0.18, H * 0.24, '#ffe9c0'); } },
       { at: 6.4, fn: function () { launch(W * 0.82, H * 0.32, '#c8b0ff'); } }
     ];
@@ -342,7 +342,7 @@
       if (sz <= 2.1) ctx.fillRect(p.x - sz / 2, p.y - sz / 2, sz, sz);
       else { ctx.beginPath(); ctx.arc(p.x, p.y, sz / 2, 0, 6.2832); ctx.fill(); }
 
-      if (p.y < HZ) {
+      if (p.y < HZ && p.kind !== 2) {
         var ry = HZ + (HZ - p.y) * 0.92;
         var wob = Math.sin((p.y * 0.06) + t * 1.4) * 2.6;
         ctx.globalAlpha = a * 0.26;
@@ -378,10 +378,10 @@
     lastFrame = performance.now();
     var t = nowT();
     var dt = Math.min(0.05, Math.max(0.001, t - prev)); prev = t;
-    while (seqIdx < seq.length && t >= seq[seqIdx].at) { seq[seqIdx].fn(); seqIdx++; }
+    while (seqIdx < seq.length && t >= seq[seqIdx].at) { try { seq[seqIdx].fn(); } catch (e) {} seqIdx++; }
     update(dt, t);
     draw(t);
-    if (hintOn && touched) document.getElementById('tap').classList.remove('on');
+    if (hintOn && touched) { var tp = document.getElementById('tap'); if (tp) tp.classList.remove('on'); }
     requestAnimationFrame(frame);
   }
 
