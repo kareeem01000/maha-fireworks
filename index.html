@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
 <title>new year · for maha</title>
 <meta name="description" content="tap the sky">
 <meta property="og:title" content="new year · for maha">
@@ -374,6 +375,7 @@
 
   // ---------- loop ----------
   var seqIdx = 0, prev = 0, lastFrame = 0;
+  var rafPending = false;
   function frame(ts) {
     lastFrame = performance.now();
     var t = nowT();
@@ -382,7 +384,7 @@
     update(dt, t);
     draw(t);
     if (hintOn && touched) { var tp = document.getElementById('tap'); if (tp) tp.classList.remove('on'); }
-    requestAnimationFrame(frame);
+    if (!rafPending) { rafPending = true; requestAnimationFrame(function () { rafPending = false; frame(); }); }
   }
 
   // ---------- boot ----------
